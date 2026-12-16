@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/sonrisa}
+    username: ${DATABASE_USER:sonrisa}
+    password: ${DB_PASSWORD:sonrisa_dev}
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: always
+app:
+  files-dir: ${APP_FILES_DIR:./private-files}
+  reminders:
+    mail-from: ${APP_REMINDER_MAIL_FROM:}
+    whatsapp-token: ${WHATSAPP_ACCESS_TOKEN:}
+    whatsapp-phone-id: ${WHATSAPP_PHONE_NUMBER_ID:}
+    whatsapp-template: ${WHATSAPP_TEMPLATE_NAME:appointment_reminder}
+    quote-template: ${WHATSAPP_QUOTE_TEMPLATE:quote_ready}
+    whatsapp-language: ${WHATSAPP_TEMPLATE_LANGUAGE:es_MX}
+    whatsapp-api-version: ${WHATSAPP_API_VERSION:v22.0}
