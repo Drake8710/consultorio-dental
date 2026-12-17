@@ -1,4 +1,4 @@
-# molar. — sistema para consultorio dental
+# consultorio-dental — sistema para consultorio dental
 
 Aplicación web en español basada en el diseño compartido de Figma. El frontend React/Vite consume una API Java 17/Spring Boot y PostgreSQL. La base relacional se crea y versiona con Flyway; las operaciones de negocio con varias escrituras usan transacciones.
 
