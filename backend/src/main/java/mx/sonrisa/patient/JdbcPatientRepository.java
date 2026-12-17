@@ -24,8 +24,8 @@ public class JdbcPatientRepository implements PatientRepository {
     @Override
     public List<Patient> search(String query) {
         String term = "%" + (query == null ? "" : query.trim()) + "%";
-        return db.query(SELECT_COLUMNS + " WHERE active=TRUE AND (first_name ILIKE ? OR last_name ILIKE ? OR phone ILIKE ?)"
-                + " ORDER BY last_name,first_name LIMIT 500", MAPPER, term, term, term);
+        return db.query(SELECT_COLUMNS + " WHERE active=TRUE AND (first_name ILIKE ? OR last_name ILIKE ?)"
+                + " ORDER BY last_name,first_name LIMIT 500", MAPPER, term, term);
     }
 
     @Override
