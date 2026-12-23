@@ -44,6 +44,14 @@ npm run dev
 
 Abre `http://localhost:5173`. La API escucha en `http://localhost:8080/api`. Para otro host, define `VITE_API_URL` en `frontend/.env.local`, por ejemplo `VITE_API_URL=http://localhost:8080/api`.
 
+Para producción, activa `SPRING_PROFILES_ACTIVE=prod` y proporciona `DATABASE_URL`, `DATABASE_USER`, `DB_PASSWORD` y `APP_ALLOWED_ORIGINS` con los orígenes exactos del frontend separados por comas. No uses las credenciales de desarrollo incluidas para Docker Compose.
+
+## Análisis de seguridad
+
+GitHub Actions ejecuta CodeQL con consultas `security-extended` para Java y JavaScript en cada push y pull request, además de un análisis semanal. Los resultados aparecen en la pestaña **Security / Code scanning** del repositorio. Dependabot revisa semanalmente dependencias Maven, npm, Docker Compose y GitHub Actions.
+
+El inicio de sesión limita fallos a 10 por nombre de usuario y 50 por dirección de red en ventanas de 15 minutos. En despliegues detrás de un proxy, configura correctamente la infraestructura para conservar una dirección de cliente confiable; la API usa la dirección remota de la conexión y no confía por defecto en encabezados reenviados.
+
 ## Correo y WhatsApp
 
 Correo de recordatorios y presupuestos: define `SPRING_MAIL_HOST`, `SPRING_MAIL_PORT`, `SPRING_MAIL_USERNAME`, `SPRING_MAIL_PASSWORD`, `SPRING_MAIL_PROPERTIES_MAIL_SMTP_AUTH=true`, `SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_ENABLE=true` y `APP_REMINDER_MAIL_FROM`.
