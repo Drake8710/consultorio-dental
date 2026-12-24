@@ -69,3 +69,7 @@ El frontend ya se ejecuta en Vite y se ha validado con `npm run build`; el backe
 ## Cobertura del backend
 
 JaCoCo genera el informe de cobertura al ejecutar `mvn verify` desde `backend`. El HTML queda en `backend/target/site/jacoco/index.html` y los datos XML en `backend/target/site/jacoco/jacoco.xml`.
+
+## Pruebas del backend
+
+Ejecuta `cd backend && mvn test`. La suite contiene pruebas unitarias JUnit/Mockito y pruebas HTTP del controlador de pacientes con MockMvc, incluyendo búsqueda, creación y validación de campos requeridos. Las pruebas no requieren Docker ni una base de datos externa.
