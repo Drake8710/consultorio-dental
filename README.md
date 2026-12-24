@@ -65,3 +65,7 @@ PostgreSQL almacena registros clínicos y metadatos; los archivos se guardan en 
 ## Alcance y estado de validación
 
 El frontend ya se ejecuta en Vite y se ha validado con `npm run build`; el backend se compila con Java 17/Maven. La base de datos requiere Docker para comprobar el flujo completo desde login hasta persistencia; Docker no está disponible en el entorno actual, así que esa prueba de extremo a extremo queda pendiente. Correo y WhatsApp requieren credenciales externas. La exportación actual de presupuestos/expediente usa impresión del navegador; generación de PDF con formato dedicado, almacenamiento de archivos en objeto cifrado, auditoría clínica integral y despliegue endurecido requieren una fase adicional antes de producción con datos de pacientes.
+
+## Cobertura del backend
+
+JaCoCo genera el informe de cobertura al ejecutar `mvn verify` desde `backend`. El HTML queda en `backend/target/site/jacoco/index.html` y los datos XML en `backend/target/site/jacoco/jacoco.xml`.
