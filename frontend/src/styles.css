@@ -16,3 +16,27 @@
 @media(max-width:780px){.permission-groups{grid-template-columns:1fr}.multi-filter-trigger{width:170px;min-width:150px}.table-card>.table-tools{z-index:8}}
 @media(max-width:480px){.tool-filters{flex-wrap:wrap}.multi-filter-trigger{max-width:calc(100vw - 120px)}}
 .permission-state{width:17px;height:17px;display:grid;place-items:center;flex:none;border:0;border-radius:0;background:transparent;color:#87988f}.permission-option.selected .permission-state{border:0;background:transparent;color:#00705b}.permission-unselected{width:11px;height:11px;border:1.5px solid #a7b7ae;border-radius:50%}.permission-option.selected .permission-unselected{border-color:#00705b;background:#00705b}
+:root{--calendar-focus:#006452}
+.calendar-chip{display:block;width:100%;border:0;text-align:left;line-height:1.35;cursor:default}
+button.calendar-chip{cursor:pointer;transition:background-color .15s ease,box-shadow .15s ease}
+button.calendar-chip:hover,button.calendar-chip:focus-visible{background:#d6eee0;box-shadow:0 0 0 2px #71b99b;outline:0}
+.calendar-day{min-height:112px}
+.appointment-actions{flex-shrink:0}
+.appointment-actions .icon-button:hover{background:#d8ece2;color:#006452}
+.appointment-actions .danger-icon:hover{background:#fce9e6;color:#a3392d}
+.appointment-reminder-meta{margin-top:7px;color:#477b68}
+.appointment-reminder-meta:empty{display:none}
+.calendar-entry{display:flex;align-items:flex-start;gap:3px;margin:3px 0}
+.calendar-entry .calendar-chip{flex:1;min-width:0;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.calendar-cancel{width:22px;height:22px;flex:0 0 22px;padding:0;border-radius:5px}
+.confirm-cancel-dialog .modal-body p{margin:0;color:#405c52;font-size:12px;line-height:1.65}
+.confirm-cancel-dialog .modal-body strong{color:#152b2b}
+.danger-button{border-color:#a3392d;background:#a3392d;color:#fff}
+.danger-button:hover{border-color:#842b23;background:#842b23}
+.confirm-cancel-dialog .modal-footer button:disabled{cursor:wait;opacity:.7}
+.calendar-confirm{width:22px;height:22px;flex:0 0 22px;padding:0;border-radius:5px;color:#00745f}
+.calendar-confirm:hover{background:#d8eee1;color:#005b49}
+.confirm-button{border-color:#006452;background:#006452;color:#fff}
+.confirm-button:hover{border-color:#005344;background:#005344}
+.confirm-attendance-dialog .modal-body p{margin:0;color:#405c52;font-size:12px;line-height:1.65}
+.confirm-attendance-dialog .modal-body strong{color:#152b2b}
