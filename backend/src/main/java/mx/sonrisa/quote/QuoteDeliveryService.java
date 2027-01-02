@@ -9,6 +9,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.time.LocalDate;
+import java.time.ZoneId;
 
 @Service
 public class QuoteDeliveryService {
@@ -33,6 +35,14 @@ public class QuoteDeliveryService {
     @Transactional
     public QuoteService.Quote send(long id, Channel channel) {
         var quote = quotes.get(id);
+        LocalDate today = LocalDate.now(ZoneId.of("America/Mexico_City"));
+        if (quote.validUntil() != null && quote.validUntil().isBefore(today)) {
+            quotes.expireOverdue(today);
+            return quotes.get(id);
+        }
+        if (!"DRAFT".equals(quote.status())) {
+            throw new IllegalArgumentException("Solo se puede enviar un presupuesto en borrador");
+        }
         var patient = db.queryForMap("SELECT email,phone FROM patient WHERE id=?", quote.patientId());
         String text = "Presupuesto " + quote.id() + " para " + quote.patientName() + "\n\n"
                 + quote.items().stream().map(item -> item.description() + " × " + item.quantity() + " — $" + item.total())

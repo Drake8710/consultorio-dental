@@ -40,3 +40,7 @@ button.calendar-chip:hover,button.calendar-chip:focus-visible{background:#d6eee0
 .confirm-button:hover{border-color:#005344;background:#005344}
 .confirm-attendance-dialog .modal-body p{margin:0;color:#405c52;font-size:12px;line-height:1.65}
 .confirm-attendance-dialog .modal-body strong{color:#152b2b}
+.decision-approve:hover{background:#d8eee1;color:#005b49}
+.decision-reject:hover{background:#fce9e6;color:#a3392d}
+.quote-decision-dialog .modal-body p{margin:0;color:#405c52;font-size:12px;line-height:1.65}
+.quote-decision-dialog .modal-body strong{color:#152b2b}
